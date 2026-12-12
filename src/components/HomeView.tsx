@@ -31,10 +31,10 @@ export function HomeView({
       {/* Left Intro & Attendee Join Column */}
       <div className="flex flex-col gap-6 lg:col-span-5">
         <section className="flex flex-col gap-1.5 pt-1">
-          <span className="font-body text-[12px] leading-[16px] font-semibold uppercase tracking-wider text-light-on-surface-variant">
+          <span className="font-body text-[12px] leading-[16px] font-semibold uppercase tracking-wider text-light-primary">
             Tuesday · Dec 15
           </span>
-          <h1 className="font-headline text-[28px] leading-[34px] tracking-[-0.25px] font-bold lg:text-[36px] lg:leading-[44px] lg:tracking-[-0.4px] text-light-on-surface text-balance">
+          <h1 className="font-headline text-[26px] leading-[32px] tracking-[-0.2px] font-normal lg:text-[38px] lg:leading-[44px] lg:tracking-[-0.3px] text-light-on-surface text-balance">
             {attendeeName
               ? `Welcome, ${attendeeName}`
               : 'Year-End Team Gathering'}
@@ -47,7 +47,7 @@ export function HomeView({
         {/* Join / Attendee Name Card */}
         <section
           aria-label="Event check-in"
-          className="rounded-[20px] bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-3"
+          className="rounded-[16px] bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-3 shadow-[0_1px_2px_rgba(51,51,51,0.04)]"
         >
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-body text-[15px] leading-[20px] font-semibold text-light-on-surface">
@@ -66,11 +66,11 @@ export function HomeView({
               onChange={(e) => setNameDraft(e.target.value)}
               placeholder="Enter your name..."
               aria-label="Add your name"
-              className="flex-1 min-w-0 min-h-[42px] rounded-full bg-light-surface-container-low border border-light-outline-variant px-4 py-2 font-body text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none"
+              className="flex-1 min-w-0 min-h-[42px] rounded-[8px] bg-light-surface-container-low border border-light-outline px-3.5 py-2 font-body text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-bright focus:border-link-purple-500 focus:outline-none transition-colors"
             />
             <button
               type="submit"
-              className="min-h-[42px] rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-body text-[13px] font-semibold hover:bg-light-primary-container transition-colors whitespace-nowrap shrink-0"
+              className="min-h-[42px] rounded-[8px] bg-link-purple-500 text-light-on-primary px-5 py-2 font-body text-[14px] font-semibold hover:bg-link-purple-600 active:bg-link-purple-700 transition-colors duration-120 ease-out whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link-purple-500"
             >
               Join
             </button>
@@ -83,8 +83,8 @@ export function HomeView({
 
       {/* Right Column: 3 Main Sections */}
       <div className="flex flex-col gap-4 lg:col-span-7">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="font-body text-[16px] leading-[22px] font-semibold text-light-on-surface">
+        <div className="flex items-baseline justify-between gap-2">
+          <h2 className="font-body text-[17px] leading-[22px] font-bold text-light-on-surface">
             Session spaces
           </h2>
           <span className="font-body text-[12px] font-semibold text-light-on-surface-variant">
@@ -96,18 +96,18 @@ export function HomeView({
         <button
           type="button"
           onClick={() => onNavigate('ice-breaker')}
-          className="w-full text-left rounded-[20px] bg-light-surface-container-lowest border border-light-outline-variant p-5 sm:p-6 flex flex-col gap-4 transition-colors duration-150 ease-out hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary group"
+          className="w-full text-left rounded-[16px] bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-4 shadow-[0_1px_2px_rgba(51,51,51,0.04)] transition-colors duration-120 ease-out hover:bg-fp-blue-40 hover:border-fp-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary group"
         >
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-3.5 min-w-0">
-              <div className="w-11 h-11 rounded-full bg-light-surface-container flex items-center justify-center shrink-0 mt-0.5">
-                <Smile className="w-5 h-5 text-light-on-surface" aria-hidden="true" />
+              <div className="w-11 h-11 rounded-full bg-fp-blue-50 flex items-center justify-center shrink-0 mt-0.5">
+                <Smile className="w-5 h-5 text-fp-blue-500" aria-hidden="true" />
               </div>
               <div className="flex flex-col gap-1 min-w-0">
-                <span className="font-body text-[12px] leading-[16px] font-semibold uppercase tracking-wider text-light-on-surface-variant">
+                <span className="font-body text-[12px] leading-[16px] font-semibold uppercase tracking-wider text-fp-blue-500">
                   01 · Ice Breaker
                 </span>
-                <h3 className="font-headline text-[20px] leading-[26px] font-bold text-light-on-surface">
+                <h3 className="font-headline text-[19px] leading-[24px] font-normal text-light-on-surface">
                   Emoji Reflections
                 </h3>
                 <p className="font-body text-[14px] leading-[20px] text-light-on-surface-variant text-pretty">
@@ -116,18 +116,24 @@ export function HomeView({
               </div>
             </div>
             <ChevronRight
-              className="w-5 h-5 text-light-on-surface-variant group-hover:translate-x-0.5 transition-transform shrink-0 mt-1"
+              className="w-5 h-5 text-light-on-surface-variant group-hover:text-light-primary group-hover:translate-x-0.5 transition-all shrink-0 mt-1"
               aria-hidden="true"
             />
           </div>
 
-          <div className="flex items-center justify-between gap-3 pt-2 border-t border-light-outline-variant/60">
+          <div className="flex items-center justify-between gap-3 pt-3 border-t border-light-outline-variant">
             <div className="flex items-center gap-1.5 text-[18px]" aria-hidden="true">
-              {state.iceBreakers.slice(-6).map((item) => (
-                <span key={item.id} className="leading-none">
-                  {item.emoji}
+              {state.iceBreakers.length === 0 ? (
+                <span className="font-body text-[12px] font-semibold text-light-tertiary">
+                  Ready for first reflection
                 </span>
-              ))}
+              ) : (
+                state.iceBreakers.slice(-6).map((item) => (
+                  <span key={item.id} className="leading-none">
+                    {item.emoji}
+                  </span>
+                ))
+              )}
             </div>
             <span className="font-mono text-[12px] font-medium text-light-on-surface-variant tabular-nums whitespace-nowrap shrink-0">
               {state.iceBreakers.length} shared
@@ -139,32 +145,32 @@ export function HomeView({
         <button
           type="button"
           onClick={() => onNavigate('dedication')}
-          className="w-full text-left rounded-[20px] bg-light-surface-container-lowest border border-light-outline-variant p-5 sm:p-6 flex flex-col gap-4 transition-colors duration-150 ease-out hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary group"
+          className="w-full text-left rounded-[16px] bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-4 shadow-[0_1px_2px_rgba(51,51,51,0.04)] transition-colors duration-120 ease-out hover:bg-fp-blue-40 hover:border-fp-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary group"
         >
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-3.5 min-w-0">
-              <div className="w-11 h-11 rounded-full bg-light-surface-container flex items-center justify-center shrink-0 mt-0.5">
-                <Heart className="w-5 h-5 text-light-on-surface" aria-hidden="true" />
+              <div className="w-11 h-11 rounded-full bg-shiraz-50 flex items-center justify-center shrink-0 mt-0.5">
+                <Heart className="w-5 h-5 text-shiraz-500" aria-hidden="true" />
               </div>
               <div className="flex flex-col gap-1 min-w-0">
-                <span className="font-body text-[12px] leading-[16px] font-semibold uppercase tracking-wider text-light-on-surface-variant">
+                <span className="font-body text-[12px] leading-[16px] font-semibold uppercase tracking-wider text-shiraz-500">
                   02 · Dedication Board
                 </span>
-                <h3 className="font-headline text-[20px] leading-[26px] font-bold text-light-on-surface">
+                <h3 className="font-headline text-[19px] leading-[24px] font-normal text-light-on-surface">
                   Thank your mates!
                 </h3>
                 <p className="font-body text-[14px] leading-[20px] text-light-on-surface-variant text-pretty">
-                  Tap a teammate’s polaroid to flip open their cork board and read or pin notes of gratitude.
+                  Tap a teammate’s card to flip open their cork board and read or pin notes of gratitude.
                 </p>
               </div>
             </div>
             <ChevronRight
-              className="w-5 h-5 text-light-on-surface-variant group-hover:translate-x-0.5 transition-transform shrink-0 mt-1"
+              className="w-5 h-5 text-light-on-surface-variant group-hover:text-light-primary group-hover:translate-x-0.5 transition-all shrink-0 mt-1"
               aria-hidden="true"
             />
           </div>
 
-          <div className="flex items-center justify-between gap-3 pt-2 border-t border-light-outline-variant/60">
+          <div className="flex items-center justify-between gap-3 pt-3 border-t border-light-outline-variant">
             <div className="flex items-center gap-1.5 text-[18px]" aria-hidden="true">
               {TEAM_MEMBERS.slice(0, 6).map((member) => (
                 <span key={member.id} className="leading-none">
@@ -172,7 +178,7 @@ export function HomeView({
                 </span>
               ))}
             </div>
-            <span className="font-mono text-[12px] font-medium text-light-on-surface-variant tabular-nums whitespace-nowrap shrink-0">
+            <span className="font-mono text-[12px] font-medium text-light-tertiary tabular-nums whitespace-nowrap shrink-0">
               {TEAM_MEMBERS.length} teammates · {state.dedications.length} notes
             </span>
           </div>
@@ -182,19 +188,19 @@ export function HomeView({
         <button
           type="button"
           onClick={() => onNavigate('hope-2027')}
-          className="w-full text-left rounded-[20px] bg-light-surface-container-lowest border border-light-outline-variant p-5 sm:p-6 flex flex-col gap-4 transition-colors duration-150 ease-out hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary group"
+          className="w-full text-left rounded-[16px] bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-4 shadow-[0_1px_2px_rgba(51,51,51,0.04)] transition-colors duration-120 ease-out hover:bg-fp-blue-40 hover:border-fp-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary group"
         >
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-3.5 min-w-0">
-              <div className="w-11 h-11 rounded-full bg-light-surface-container flex items-center justify-center shrink-0 mt-0.5">
-                <Sparkles className="w-5 h-5 text-light-on-surface" aria-hidden="true" />
+              <div className="w-11 h-11 rounded-full bg-fp-orange-50 flex items-center justify-center shrink-0 mt-0.5">
+                <Sparkles className="w-5 h-5 text-fp-orange-500" aria-hidden="true" />
               </div>
               <div className="flex flex-col gap-1 min-w-0">
-                <span className="font-body text-[12px] leading-[16px] font-semibold uppercase tracking-wider text-light-on-surface-variant">
-                  03 · Hope for 2027
+                <span className="font-body text-[12px] leading-[16px] font-semibold uppercase tracking-wider text-fp-orange-500">
+                  03 · Looking ahead
                 </span>
-                <h3 className="font-headline text-[20px] leading-[26px] font-bold text-light-on-surface">
-                  2027 Word of the Year
+                <h3 className="font-headline text-[19px] leading-[24px] font-normal text-light-on-surface">
+                  Our 2027
                 </h3>
                 <p className="font-body text-[14px] leading-[20px] text-light-on-surface-variant text-pretty">
                   Add your single word for the year ahead and watch the team’s shared word bubble grow.
@@ -202,19 +208,25 @@ export function HomeView({
               </div>
             </div>
             <ChevronRight
-              className="w-5 h-5 text-light-on-surface-variant group-hover:translate-x-0.5 transition-transform shrink-0 mt-1"
+              className="w-5 h-5 text-light-on-surface-variant group-hover:text-light-primary group-hover:translate-x-0.5 transition-all shrink-0 mt-1"
               aria-hidden="true"
             />
           </div>
 
-          <div className="flex items-center justify-between gap-3 pt-2 border-t border-light-outline-variant/60">
+          <div className="flex items-center justify-between gap-3 pt-3 border-t border-light-outline-variant">
             <div className="flex items-center gap-2 font-body text-[13px] font-medium text-light-on-surface truncate">
-              {state.hopeWords.slice(-4).map((w, idx) => (
-                <span key={w.id} className="inline-flex items-center gap-2">
-                  {idx > 0 && <span className="text-light-on-surface-variant" aria-hidden="true">·</span>}
-                  <span>{w.word}</span>
+              {state.hopeWords.length === 0 ? (
+                <span className="font-body text-[12px] font-semibold text-light-tertiary">
+                  Ready for first word
                 </span>
-              ))}
+              ) : (
+                state.hopeWords.slice(-4).map((w, idx) => (
+                  <span key={w.id} className="inline-flex items-center gap-2">
+                    {idx > 0 && <span className="text-light-on-surface-variant" aria-hidden="true">·</span>}
+                    <span>{w.word}</span>
+                  </span>
+                ))
+              )}
             </div>
             <span className="font-mono text-[12px] font-medium text-light-on-surface-variant tabular-nums whitespace-nowrap shrink-0">
               {state.hopeWords.length} words

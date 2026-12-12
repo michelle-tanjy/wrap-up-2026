@@ -16,10 +16,10 @@ interface DedicationBoardPageProps {
 }
 
 const PAPER_BG: Record<DedicationNote['paperTone'], string> = {
-  ivory: 'bg-[#FFFDF7] border-[#E4DDD0]',
-  butter: 'bg-[#FDF6DC] border-[#E6DBA9]',
-  sage: 'bg-[#EEF3EB] border-[#CBD6C5]',
-  blush: 'bg-[#F9ECEA] border-[#E6CECA]',
+  ivory: 'bg-[#FFFFFF] border-[#CCCCCC]',
+  butter: 'bg-[#FFF6F0] border-[#FFC499]',
+  sage: 'bg-[#F3FCF7] border-[#8CD9AE]',
+  blush: 'bg-[#FFF5F8] border-[#F9A0B6]',
 };
 
 export function DedicationBoardPage({
@@ -38,7 +38,6 @@ export function DedicationBoardPage({
   const [flippingId, setFlippingId] = useState<string | null>(null);
   const [openBoardMember, setOpenBoardMember] = useState<TeamMember | null>(null);
 
-  // Quick note inside Cork Board Modal
   const [modalMessage, setModalMessage] = useState('');
   const [modalError, setModalError] = useState('');
 
@@ -123,14 +122,14 @@ export function DedicationBoardPage({
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <h2 className="font-headline text-[18px] leading-[24px] font-bold text-light-on-surface">
+          <h2 className="font-headline text-[19px] leading-[24px] font-normal text-light-on-surface">
             The Squad
           </h2>
           <p className="font-body text-[13px] text-light-on-surface-variant">
             Tap any teammate to flip open and view their dedications.
           </p>
         </div>
-        <span className="font-mono text-[12px] font-medium text-light-on-surface-variant tabular-nums whitespace-nowrap shrink-0">
+        <span className="font-mono text-[12px] font-medium text-light-tertiary tabular-nums whitespace-nowrap shrink-0">
           {dedications.length} notes
         </span>
       </div>
@@ -147,32 +146,32 @@ export function DedicationBoardPage({
               <button
                 type="button"
                 onClick={() => handleOpenPolaroid(member)}
-                className={`polaroid-card-inner w-full text-left relative cursor-pointer transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary ${
+                className={`polaroid-card-inner w-full text-left relative cursor-pointer transition-transform duration-120 ease-out hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary ${
                   isFlipping ? 'is-flipped' : ''
                 }`}
               >
                 {/* Card Front */}
                 <div
-                  className={`polaroid-face rounded-[20px] bg-light-surface-container-lowest p-4 border transition-colors flex flex-col justify-between gap-4 min-h-[144px] ${
+                  className={`polaroid-face rounded-[16px] bg-light-surface-container-lowest p-4 border transition-colors flex flex-col justify-between gap-4 min-h-[144px] ${
                     isSelectedRecipient
-                      ? 'border-light-primary'
-                      : 'border-light-outline-variant hover:bg-light-surface-container-low'
+                      ? 'border-light-primary bg-fp-blue-40'
+                      : 'border-light-outline-variant hover:bg-fp-blue-40 hover:border-fp-blue-100'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div
-                      className="w-12 h-12 rounded-full bg-light-surface-container flex items-center justify-center text-[24px] shrink-0"
+                      className="w-12 h-12 rounded-full bg-fp-blue-50 border border-fp-blue-100/70 flex items-center justify-center text-[24px] shrink-0"
                       aria-hidden="true"
                     >
                       {member.emoji}
                     </div>
-                    <span className="font-mono text-[11px] font-medium text-light-on-surface-variant tabular-nums whitespace-nowrap shrink-0">
+                    <span className="font-mono text-[12px] font-medium text-light-tertiary tabular-nums whitespace-nowrap shrink-0">
                       {memberNotes.length}{' '}
                       {memberNotes.length === 1 ? 'note' : 'notes'}
                     </span>
                   </div>
                   <div className="flex flex-col gap-0.5 min-w-0">
-                    <span className="font-headline text-[16px] leading-[21px] font-bold text-light-on-surface truncate">
+                    <span className="font-body text-[16px] leading-[22px] font-bold text-light-on-surface truncate">
                       {member.name}
                     </span>
                     <span className="font-body text-[12px] leading-[16px] text-light-on-surface-variant line-clamp-2">
@@ -182,9 +181,9 @@ export function DedicationBoardPage({
                 </div>
 
                 {/* Card Back (revealed mid-flip) */}
-                <div className="polaroid-face polaroid-face-back absolute inset-0 rounded-[20px] bg-light-surface-container border border-light-outline-variant p-4 flex flex-col items-center justify-center text-center gap-1.5">
-                  <Pin className="w-4 h-4 text-light-on-surface" aria-hidden="true" />
-                  <span className="font-headline text-[15px] font-bold text-light-on-surface">
+                <div className="polaroid-face polaroid-face-back absolute inset-0 rounded-[16px] bg-fp-blue-50 border border-fp-blue-100 p-4 flex flex-col items-center justify-center text-center gap-1.5">
+                  <Pin className="w-4 h-4 text-shiraz-500" aria-hidden="true" />
+                  <span className="font-headline text-[16px] font-normal text-light-on-surface">
                     {member.name}
                   </span>
                   <span className="font-body text-[12px] text-light-on-surface-variant">
@@ -204,7 +203,7 @@ export function DedicationBoardPage({
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="ded-recipient"
-          className="font-body text-[13px] font-semibold text-light-on-surface"
+          className="font-body text-[12px] font-semibold text-light-on-surface"
         >
           Choose teammate
         </label>
@@ -212,7 +211,7 @@ export function DedicationBoardPage({
           id="ded-recipient"
           value={selectedMemberId}
           onChange={(e) => setSelectedMemberId(e.target.value)}
-          className="w-full min-h-[42px] rounded-[12px] bg-light-surface-container-low border border-light-outline-variant px-3.5 py-2 font-body text-[14px] text-light-on-surface focus:border-light-primary focus:outline-none"
+          className="w-full min-h-[42px] rounded-[8px] bg-light-surface-container-low border border-light-outline px-3.5 py-2 font-body text-[14px] text-light-on-surface focus:bg-light-surface-bright focus:border-light-primary focus:outline-none transition-colors"
         >
           {TEAM_MEMBERS.map((m) => (
             <option key={m.id} value={m.id}>
@@ -225,7 +224,7 @@ export function DedicationBoardPage({
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="ded-author"
-          className="font-body text-[13px] font-semibold text-light-on-surface"
+          className="font-body text-[12px] font-semibold text-light-on-surface"
         >
           From (optional)
         </label>
@@ -235,14 +234,14 @@ export function DedicationBoardPage({
           value={authorName}
           onChange={(e) => setAuthorName(e.target.value)}
           placeholder="Your name or leave blank"
-          className="w-full min-h-[42px] rounded-[12px] bg-light-surface-container-low border border-light-outline-variant px-3.5 py-2 font-body text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none"
+          className="w-full min-h-[42px] rounded-[8px] bg-light-surface-container-low border border-light-outline px-3.5 py-2 font-body text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-bright focus:border-light-primary focus:outline-none transition-colors"
         />
       </div>
 
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="ded-message"
-          className="font-body text-[13px] font-semibold text-light-on-surface"
+          className="font-body text-[12px] font-semibold text-light-on-surface"
         >
           Write your dedication
         </label>
@@ -255,7 +254,7 @@ export function DedicationBoardPage({
             if (error) setError('');
           }}
           placeholder="Share gratitude or encouragement to pin on their board..."
-          className="w-full rounded-[12px] bg-light-surface-container-low border border-light-outline-variant p-3.5 font-body text-[14px] leading-[20px] text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none"
+          className="w-full rounded-[8px] bg-light-surface-container-low border border-light-outline p-3.5 font-body text-[14px] leading-[20px] text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-bright focus:border-light-primary focus:outline-none transition-colors"
         />
       </div>
 
@@ -275,7 +274,7 @@ export function DedicationBoardPage({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full min-h-[44px] rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-body text-[14px] font-semibold transition-all duration-150 ease-out hover:bg-light-primary-container active:scale-[0.98] disabled:opacity-60 whitespace-nowrap"
+        className="w-full min-h-[44px] rounded-[8px] bg-light-primary text-light-on-primary px-6 py-2.5 font-body text-[14px] font-semibold transition-colors duration-120 ease-out hover:bg-light-primary-container active:bg-fp-blue-700 active:scale-[0.98] disabled:opacity-60 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
       >
         {isSubmitting ? 'Pinning...' : 'Share'}
       </button>
@@ -300,7 +299,7 @@ export function DedicationBoardPage({
       {/* Cork Board Modal */}
       {openBoardMember && (
         <div
-          className="fixed inset-0 bg-light-on-surface/50 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 bg-light-on-surface/40 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
           onClick={(e) => {
             if (e.target === e.currentTarget) setOpenBoardMember(null);
           }}
@@ -309,13 +308,13 @@ export function DedicationBoardPage({
             role="dialog"
             aria-modal="true"
             aria-labelledby="corkboard-modal-title"
-            className="w-full max-w-[780px] max-h-[90vh] overflow-y-auto rounded-t-[24px] sm:rounded-[24px] bg-light-surface-container-lowest border border-light-outline-variant p-4 sm:p-6 flex flex-col gap-4 shadow-2xl"
+            className="w-full max-w-[780px] max-h-[90vh] overflow-y-auto rounded-t-[24px] sm:rounded-[20px] bg-light-surface-container-lowest border border-light-outline-variant p-5 sm:p-6 flex flex-col gap-4 shadow-2xl"
           >
             {/* Modal Header */}
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <div
-                  className="w-11 h-11 rounded-full bg-light-surface-container border border-light-outline-variant flex items-center justify-center text-[22px] shrink-0"
+                  className="w-11 h-11 rounded-full bg-fp-blue-50 border border-fp-blue-100 flex items-center justify-center text-[22px] shrink-0"
                   aria-hidden="true"
                 >
                   {openBoardMember.emoji}
@@ -323,13 +322,16 @@ export function DedicationBoardPage({
                 <div className="flex flex-col min-w-0">
                   <h2
                     id="corkboard-modal-title"
-                    className="font-headline text-[20px] leading-[26px] font-bold text-light-on-surface truncate"
+                    className="font-headline text-[20px] leading-[26px] font-normal text-light-on-surface truncate"
                   >
                     {openBoardMember.name}’s Cork Board
                   </h2>
                   <span className="font-body text-[12px] text-light-on-surface-variant tabular-nums">
-                    {openBoardMember.role} · {openMemberNotes.length}{' '}
-                    {openMemberNotes.length === 1 ? 'pinned note' : 'pinned notes'}
+                    {openBoardMember.role} ·{' '}
+                    <span className="text-light-tertiary font-semibold">
+                      {openMemberNotes.length}{' '}
+                      {openMemberNotes.length === 1 ? 'pinned note' : 'pinned notes'}
+                    </span>
                   </span>
                 </div>
               </div>
@@ -338,17 +340,17 @@ export function DedicationBoardPage({
                 type="button"
                 onClick={() => setOpenBoardMember(null)}
                 aria-label="Close cork board"
-                className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high transition-colors shrink-0"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-mine-shaft-50 text-light-on-surface hover:bg-mine-shaft-80 transition-colors shrink-0"
               >
                 <X className="w-[18px] h-[18px]" aria-hidden="true" />
               </button>
             </div>
 
             {/* Cork Board Surface */}
-            <div className="corkboard-surface rounded-[18px] border-[6px] border-[#8B6F4E] p-4 sm:p-6 min-h-[280px] shadow-inner">
+            <div className="corkboard-surface rounded-[16px] border-[6px] border-[#997D5B] p-4 sm:p-6 min-h-[280px] shadow-inner">
               {openMemberNotes.length === 0 ? (
                 <div className="h-56 flex items-center justify-center text-center">
-                  <div className="rounded-[12px] bg-[#FFFDF7] border border-[#E4DDD0] px-5 py-4 shadow-sm max-w-xs">
+                  <div className="rounded-[12px] bg-[#FFFFFF] border border-[#CCCCCC] px-5 py-4 shadow-sm max-w-xs">
                     <p className="font-body text-[14px] text-light-on-surface">
                       No notes pinned yet. Be the first to thank {openBoardMember.name}!
                     </p>
@@ -360,12 +362,12 @@ export function DedicationBoardPage({
                     <article
                       key={note.id}
                       style={{ transform: `rotate(${note.tiltDeg}deg)` }}
-                      className={`relative rounded-[6px] border p-4 pt-6 shadow-md flex flex-col justify-between gap-3 ${PAPER_BG[note.paperTone]}`}
+                      className={`relative rounded-[8px] border p-4 pt-6 shadow-md flex flex-col justify-between gap-3 ${PAPER_BG[note.paperTone]}`}
                     >
                       {/* Push Pin */}
                       <span
                         aria-hidden="true"
-                        className="absolute top-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-light-primary border-2 border-white shadow-sm"
+                        className="absolute top-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-shiraz-500 border-2 border-white shadow-sm"
                       />
                       <p className="font-body text-[14px] leading-[21px] text-light-on-surface text-pretty">
                         “{note.message}”
@@ -393,11 +395,11 @@ export function DedicationBoardPage({
                 }}
                 placeholder={`Pin a note for ${openBoardMember.name}...`}
                 aria-label={`Pin a note for ${openBoardMember.name}`}
-                className="flex-1 min-h-[42px] rounded-full bg-light-surface-container-low border border-light-outline-variant px-4 py-2 font-body text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none"
+                className="flex-1 min-h-[42px] rounded-[8px] bg-light-surface-container-low border border-light-outline px-4 py-2 font-body text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-bright focus:border-light-primary focus:outline-none transition-colors"
               />
               <button
                 type="submit"
-                className="min-h-[42px] rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-body text-[13px] font-semibold hover:bg-light-primary-container transition-colors whitespace-nowrap shrink-0"
+                className="min-h-[42px] rounded-[8px] bg-light-primary text-light-on-primary px-5 py-2 font-body text-[14px] font-semibold hover:bg-light-primary-container active:bg-fp-blue-700 transition-colors whitespace-nowrap shrink-0"
               >
                 Pin Note
               </button>

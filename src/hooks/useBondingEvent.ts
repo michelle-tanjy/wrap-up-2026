@@ -8,7 +8,7 @@ import {
 } from '../types/bonding';
 
 const ATTENDEE_NAME_KEY = 'yearend_attendee_name_v1';
-const LOCAL_CACHE_KEY = 'yearend_event_cache_v2';
+const LOCAL_CACHE_KEY = 'yearend_event_cache_v3';
 
 const PAPER_TONES: DedicationNote['paperTone'][] = ['ivory', 'butter', 'sage', 'blush'];
 

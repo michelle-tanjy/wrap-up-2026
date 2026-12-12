@@ -81,27 +81,27 @@ export function IceBreakerPage({
     <div className="flex flex-col justify-between gap-6 min-h-[420px]">
       <div className="flex items-center justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <h2 className="font-headline text-[18px] leading-[24px] font-bold text-light-on-surface">
+          <h2 className="font-headline text-[19px] leading-[24px] font-normal text-light-on-surface">
             Our Bubble Board
           </h2>
           <p className="font-body text-[13px] text-light-on-surface-variant">
             Hover or tap any emoji bubble to read who shared it and their 2026 story.
           </p>
         </div>
-        <span className="font-mono text-[12px] font-medium text-light-on-surface-variant tabular-nums whitespace-nowrap shrink-0">
+        <span className="font-mono text-[12px] font-medium text-light-tertiary tabular-nums whitespace-nowrap shrink-0">
           {items.length} {items.length === 1 ? 'emoji' : 'emojis'}
         </span>
       </div>
 
       {/* Emoji Bubble Cluster */}
       {items.length === 0 ? (
-        <div className="flex-1 flex items-center justify-center rounded-[20px] bg-light-surface-container-low border border-dashed border-light-outline-variant p-8 text-center">
+        <div className="flex-1 flex items-center justify-center rounded-[16px] bg-light-surface-container-low border border-dashed border-light-outline p-8 text-center">
           <p className="font-body text-[14px] text-light-on-surface-variant">
             Be the first to share your 2026 emoji reflection from the side sheet.
           </p>
         </div>
       ) : (
-        <div className="flex-1 flex flex-wrap items-center justify-center content-center gap-4 sm:gap-5 py-6 px-2 rounded-[20px] bg-light-surface-container-low border border-light-outline-variant/60">
+        <div className="flex-1 flex flex-wrap items-center justify-center content-center gap-4 sm:gap-5 py-6 px-2 rounded-[16px] bg-light-surface-container-low border border-light-outline-variant">
           {items.map((item, idx) => {
             const isHovered = hoveredId === item.id;
             const isSelected = activeItem?.id === item.id;
@@ -124,10 +124,10 @@ export function IceBreakerPage({
                   onBlur={() => setHoveredId(null)}
                   onClick={() => setActiveItem(item)}
                   aria-label={`${item.emoji} shared by ${item.name}: ${item.moment}`}
-                  className={`${sizeClass} rounded-full flex items-center justify-center border transition-all duration-150 ease-out cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary ${
+                  className={`${sizeClass} rounded-full flex items-center justify-center border transition-all duration-120 ease-out cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary ${
                     isHovered || isSelected
                       ? 'bg-light-primary border-light-primary scale-110 shadow-md'
-                      : 'bg-light-surface-container-lowest border-light-outline-variant hover:border-light-primary hover:scale-105'
+                      : 'bg-light-surface-container-lowest border-light-outline hover:border-light-primary hover:scale-105'
                   }`}
                 >
                   <span className="leading-none" aria-hidden="true">
@@ -139,7 +139,7 @@ export function IceBreakerPage({
                 {isHovered && (
                   <div
                     role="tooltip"
-                    className="pointer-events-none hidden sm:flex flex-col gap-1 absolute left-1/2 -translate-x-1/2 bottom-full mb-2.5 w-64 rounded-[16px] bg-light-primary text-light-on-primary p-3.5 shadow-lg z-20"
+                    className="pointer-events-none hidden sm:flex flex-col gap-1 absolute left-1/2 -translate-x-1/2 bottom-full mb-2.5 w-64 rounded-[12px] bg-fp-blue-700 text-light-on-primary p-3.5 shadow-lg z-20"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-body text-[12px] font-semibold">
@@ -149,7 +149,7 @@ export function IceBreakerPage({
                         {item.emoji}
                       </span>
                     </div>
-                    <p className="font-body text-[13px] leading-[18px] text-light-on-primary/90 text-pretty line-clamp-3">
+                    <p className="font-body text-[13px] leading-[18px] text-light-on-primary/95 text-pretty line-clamp-3">
                       {item.moment}
                     </p>
                   </div>
@@ -164,9 +164,9 @@ export function IceBreakerPage({
       {inspectedItem && (
         <div
           aria-live="polite"
-          className="rounded-[16px] bg-light-surface-container border border-light-outline-variant p-4 flex items-start gap-3.5"
+          className="rounded-[12px] bg-fp-blue-40 border border-fp-blue-100 p-4 flex items-start gap-3.5"
         >
-          <div className="w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-[22px] shrink-0">
+          <div className="w-11 h-11 rounded-full bg-light-surface-container-lowest border border-fp-blue-100 flex items-center justify-center text-[22px] shrink-0">
             {inspectedItem.emoji}
           </div>
           <div className="flex flex-col gap-0.5 min-w-0">
@@ -187,7 +187,7 @@ export function IceBreakerPage({
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="ice-name"
-          className="font-body text-[13px] font-semibold text-light-on-surface"
+          className="font-body text-[12px] font-semibold text-light-on-surface"
         >
           Name
         </label>
@@ -200,14 +200,14 @@ export function IceBreakerPage({
             if (error) setError('');
           }}
           placeholder="Your name"
-          className="w-full min-h-[42px] rounded-[12px] bg-light-surface-container-low border border-light-outline-variant px-3.5 py-2 font-body text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none"
+          className="w-full min-h-[42px] rounded-[8px] bg-light-surface-container-low border border-light-outline px-3.5 py-2 font-body text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-bright focus:border-light-primary focus:outline-none transition-colors"
         />
       </div>
 
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="ice-emoji"
-          className="font-body text-[13px] font-semibold text-light-on-surface"
+          className="font-body text-[12px] font-semibold text-light-on-surface"
         >
           Emoji
         </label>
@@ -220,14 +220,14 @@ export function IceBreakerPage({
             if (error) setError('');
           }}
           placeholder="Type your emoji here (e.g. 🚀)"
-          className="w-full min-h-[42px] rounded-[12px] bg-light-surface-container-low border border-light-outline-variant px-3.5 py-2 font-body text-[16px] text-light-on-surface placeholder:text-[14px] placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none"
+          className="w-full min-h-[42px] rounded-[8px] bg-light-surface-container-low border border-light-outline px-3.5 py-2 font-body text-[16px] text-light-on-surface placeholder:text-[14px] placeholder:text-light-on-surface-variant focus:bg-light-surface-bright focus:border-light-primary focus:outline-none transition-colors"
         />
       </div>
 
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="ice-moment"
-          className="font-body text-[13px] font-semibold text-light-on-surface"
+          className="font-body text-[12px] font-semibold text-light-on-surface"
         >
           What 2026 moment does it stand for?
         </label>
@@ -240,7 +240,7 @@ export function IceBreakerPage({
             if (error) setError('');
           }}
           placeholder="Share the story or feeling behind your emoji..."
-          className="w-full rounded-[12px] bg-light-surface-container-low border border-light-outline-variant p-3.5 font-body text-[14px] leading-[20px] text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none"
+          className="w-full rounded-[8px] bg-light-surface-container-low border border-light-outline p-3.5 font-body text-[14px] leading-[20px] text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-bright focus:border-light-primary focus:outline-none transition-colors"
         />
       </div>
 
@@ -260,7 +260,7 @@ export function IceBreakerPage({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full min-h-[44px] rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-body text-[14px] font-semibold transition-all duration-150 ease-out hover:bg-light-primary-container active:scale-[0.98] disabled:opacity-60 whitespace-nowrap"
+        className="w-full min-h-[44px] rounded-[8px] bg-light-primary text-light-on-primary px-6 py-2.5 font-body text-[14px] font-semibold transition-colors duration-120 ease-out hover:bg-light-primary-container active:bg-fp-blue-700 active:scale-[0.98] disabled:opacity-60 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
       >
         {isSubmitting ? 'Sharing...' : 'Share'}
       </button>

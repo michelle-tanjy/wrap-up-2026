@@ -73,7 +73,6 @@ export function Hope2027Page({
       return;
     }
 
-    // Keep to one word or concise two-word anchor if user typed extra spaces
     const singleWord = trimmedWord.split(/\s+/)[0];
 
     setIsSubmitting(true);
@@ -93,27 +92,27 @@ export function Hope2027Page({
     <div className="flex flex-col justify-between gap-6 min-h-[420px]">
       <div className="flex items-center justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <h2 className="font-headline text-[18px] leading-[24px] font-bold text-light-on-surface">
+          <h2 className="font-headline text-[19px] leading-[24px] font-normal text-light-on-surface">
             2027 Word Bubble
           </h2>
           <p className="font-body text-[13px] text-light-on-surface-variant">
             Hover or tap any word bubble to see who is carrying it into 2027.
           </p>
         </div>
-        <span className="font-mono text-[12px] font-medium text-light-on-surface-variant tabular-nums whitespace-nowrap shrink-0">
+        <span className="font-mono text-[12px] font-medium text-light-tertiary tabular-nums whitespace-nowrap shrink-0">
           {words.length} {words.length === 1 ? 'word' : 'words'}
         </span>
       </div>
 
       {/* Word Bubble Cloud */}
       {groupedWords.length === 0 ? (
-        <div className="flex-1 flex items-center justify-center rounded-[20px] bg-light-surface-container-low border border-dashed border-light-outline-variant p-8 text-center">
+        <div className="flex-1 flex items-center justify-center rounded-[16px] bg-light-surface-container-low border border-dashed border-light-outline p-8 text-center">
           <p className="font-body text-[14px] text-light-on-surface-variant">
             Share your one word for 2027 in the side sheet to start the bubble.
           </p>
         </div>
       ) : (
-        <div className="flex-1 flex flex-wrap items-center justify-center content-center gap-3 sm:gap-4 py-8 px-4 rounded-[20px] bg-light-surface-container-low border border-light-outline-variant/60">
+        <div className="flex-1 flex flex-wrap items-center justify-center content-center gap-3 sm:gap-4 py-8 px-4 rounded-[16px] bg-light-surface-container-low border border-light-outline-variant">
           {groupedWords.map((group, idx) => {
             const isSelected = activeWord?.key === group.key;
             const isMulti = group.count > 1;
@@ -135,15 +134,15 @@ export function Hope2027Page({
                 onMouseEnter={() => setSelectedWordKey(group.key)}
                 onFocus={() => setSelectedWordKey(group.key)}
                 onClick={() => setSelectedWordKey(group.key)}
-                className={`rounded-full font-headline font-bold border transition-all duration-150 ease-out whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary ${sizeClasses} ${
+                className={`rounded-full font-headline font-normal border transition-all duration-120 ease-out whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary ${sizeClasses} ${
                   isSelected || isPrimaryAccent
                     ? 'bg-light-primary text-light-on-primary border-light-primary shadow-sm scale-[1.03]'
-                    : 'bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:border-light-primary hover:scale-[1.03]'
+                    : 'bg-light-surface-container-lowest text-light-on-surface border-light-outline hover:border-light-primary hover:scale-[1.03]'
                 }`}
               >
                 <span>{group.label}</span>
                 {group.count > 1 && (
-                  <span className="ml-2 font-mono text-[12px] font-medium opacity-80 tabular-nums">
+                  <span className="ml-2 font-mono text-[12px] font-medium opacity-85 tabular-nums">
                     ×{group.count}
                   </span>
                 )}
@@ -157,17 +156,17 @@ export function Hope2027Page({
       {activeWord && (
         <div
           aria-live="polite"
-          className="rounded-[16px] bg-light-surface-container border border-light-outline-variant p-4 flex flex-wrap items-center justify-between gap-2"
+          className="rounded-[12px] bg-fp-blue-40 border border-fp-blue-100 p-4 flex flex-wrap items-center justify-between gap-2"
         >
           <div className="flex items-center gap-2.5">
-            <span className="font-headline text-[16px] font-bold text-light-on-surface">
+            <span className="font-headline text-[17px] font-normal text-light-on-surface">
               “{activeWord.label}”
             </span>
             <span className="font-body text-[13px] text-light-on-surface-variant">
               Shared by {activeWord.authors.join(', ')}
             </span>
           </div>
-          <span className="font-mono text-[12px] text-light-on-surface-variant tabular-nums">
+          <span className="font-mono text-[12px] text-light-tertiary font-medium tabular-nums">
             {activeWord.count} {activeWord.count === 1 ? 'person' : 'people'}
           </span>
         </div>
@@ -180,7 +179,7 @@ export function Hope2027Page({
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="hope-name"
-          className="font-body text-[13px] font-semibold text-light-on-surface"
+          className="font-body text-[12px] font-semibold text-light-on-surface"
         >
           Name
         </label>
@@ -193,14 +192,14 @@ export function Hope2027Page({
             if (error) setError('');
           }}
           placeholder="Your name"
-          className="w-full min-h-[42px] rounded-[12px] bg-light-surface-container-low border border-light-outline-variant px-3.5 py-2 font-body text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none"
+          className="w-full min-h-[42px] rounded-[8px] bg-light-surface-container-low border border-light-outline px-3.5 py-2 font-body text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-bright focus:border-light-primary focus:outline-none transition-colors"
         />
       </div>
 
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="hope-word"
-          className="font-body text-[13px] font-semibold text-light-on-surface"
+          className="font-body text-[12px] font-semibold text-light-on-surface"
         >
           What's your word of 2027?
         </label>
@@ -214,7 +213,7 @@ export function Hope2027Page({
             if (error) setError('');
           }}
           placeholder="One word (e.g. Clarity, Courage, Peace)"
-          className="w-full min-h-[42px] rounded-[12px] bg-light-surface-container-low border border-light-outline-variant px-3.5 py-2 font-body text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:outline-none"
+          className="w-full min-h-[42px] rounded-[8px] bg-light-surface-container-low border border-light-outline px-3.5 py-2 font-body text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-bright focus:border-light-primary focus:outline-none transition-colors"
         />
       </div>
 
@@ -234,7 +233,7 @@ export function Hope2027Page({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full min-h-[44px] rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-body text-[14px] font-semibold transition-all duration-150 ease-out hover:bg-light-primary-container active:scale-[0.98] disabled:opacity-60 whitespace-nowrap"
+        className="w-full min-h-[44px] rounded-[8px] bg-light-primary text-light-on-primary px-6 py-2.5 font-body text-[14px] font-semibold transition-colors duration-120 ease-out hover:bg-light-primary-container active:bg-fp-blue-700 active:scale-[0.98] disabled:opacity-60 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
       >
         {isSubmitting ? 'Sharing...' : 'Share'}
       </button>
