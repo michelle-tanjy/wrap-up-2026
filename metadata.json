@@ -1,0 +1,8 @@
+{
+  "name": "stillness.",
+  "description": "A serene daily mindfulness, mood check-in, guided reflection journal, and box breathing companion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

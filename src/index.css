@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-success: #2E6F40;
+  --color-on-success: #FFFFFF;
+  --color-warning: #8C5A00;
+  --color-on-warning: #FFFFFF;
+
+  --color-light-primary: #151616;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #2A2A2A;
+  --color-light-on-primary-container: #E4E2E1;
+
+  --color-light-secondary: #5F5E5E;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #E5E2E1;
+  --color-light-on-secondary-container: #313030;
+
+  --color-light-tertiary: #161614;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #2B2A28;
+  --color-light-on-tertiary-container: #E6E2DE;
+
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+
+  --color-light-background: #F7F3F2;
+  --color-light-on-background: #1C1B1B;
+  --color-light-surface: #F7F3F2;
+  --color-light-surface-dim: #DDD9D8;
+  --color-light-surface-bright: #FDF8F8;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #FDF8F8;
+  --color-light-surface-container: #F1EDEC;
+  --color-light-surface-container-high: #EBE7E7;
+  --color-light-surface-container-highest: #E5E2E1;
+  --color-light-on-surface: #1C1B1B;
+  --color-light-surface-variant: #E0E3E3;
+  --color-light-on-surface-variant: #444748;
+  --color-light-outline: #747878;
+  --color-light-outline-variant: #C4C7C7;
+  --color-light-inverse-surface: #313030;
+  --color-light-inverse-on-surface: #F4F0EF;
+  --color-light-inverse-primary: #C8C6C5;
+
+  --font-display: "Mulish", sans-serif;
+  --font-headline: "Mulish", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.polaroid-perspective {
+  perspective: 1000px;
+}
+
+.polaroid-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.polaroid-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.polaroid-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.polaroid-face-back {
+  transform: rotateY(180deg);
+}
+
+.corkboard-surface {
+  background-color: #D8C3A5;
+  background-image:
+    radial-gradient(rgba(116, 86, 52, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(255, 248, 236, 0.24) 1px, transparent 1px);
+  background-size: 18px 18px, 24px 24px;
+  background-position: 0 0, 9px 11px;
+}
