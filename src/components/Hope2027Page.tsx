@@ -92,27 +92,45 @@ export function Hope2027Page({
     <div className="flex flex-col justify-between gap-6 min-h-[420px]">
       <div className="flex items-center justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <h2 className="font-headline text-[19px] leading-[24px] font-normal text-light-on-surface">
+          <h2 className="font-headline text-[18px] leading-[24px] font-normal text-tama-ink">
             2027 Word Bubble
           </h2>
-          <p className="font-body text-[13px] text-light-on-surface-variant">
+          <p className="font-body text-[13px] text-tama-ink-muted">
             Hover or tap any word bubble to see who is carrying it into 2027.
           </p>
         </div>
-        <span className="font-mono text-[12px] font-medium text-light-tertiary tabular-nums whitespace-nowrap shrink-0">
+        <span className="font-mono text-[12px] font-semibold text-tama-mint tabular-nums whitespace-nowrap shrink-0">
           {words.length} {words.length === 1 ? 'word' : 'words'}
         </span>
       </div>
 
-      {/* Word Bubble Cloud */}
+      {/* Word Bubble Cloud (Tamagotchi LCD Screen) */}
       {groupedWords.length === 0 ? (
-        <div className="flex-1 flex items-center justify-center rounded-[16px] bg-light-surface-container-low border border-dashed border-light-outline p-8 text-center">
-          <p className="font-body text-[14px] text-light-on-surface-variant">
+        <div className="tama-lcd-screen flex-1 flex flex-col items-center justify-center gap-3 rounded-[18px] border-2 border-tama-ink p-8 text-center">
+          <svg
+            width="44"
+            height="44"
+            viewBox="0 0 11 11"
+            fill="none"
+            aria-hidden="true"
+            className="text-tama-ink opacity-75"
+          >
+            <rect x="5" y="0" width="1" height="2" fill="currentColor" />
+            <rect x="5" y="9" width="1" height="2" fill="currentColor" />
+            <rect x="0" y="5" width="2" height="1" fill="currentColor" />
+            <rect x="9" y="5" width="2" height="1" fill="currentColor" />
+            <rect x="2" y="2" width="1" height="1" fill="currentColor" />
+            <rect x="8" y="2" width="1" height="1" fill="currentColor" />
+            <rect x="2" y="8" width="1" height="1" fill="currentColor" />
+            <rect x="8" y="8" width="1" height="1" fill="currentColor" />
+            <rect x="4" y="4" width="3" height="3" fill="currentColor" />
+          </svg>
+          <p className="font-body text-[14px] font-semibold text-tama-ink max-w-sm">
             Share your one word for 2027 in the side sheet to start the bubble.
           </p>
         </div>
       ) : (
-        <div className="flex-1 flex flex-wrap items-center justify-center content-center gap-3 sm:gap-4 py-8 px-4 rounded-[16px] bg-light-surface-container-low border border-light-outline-variant">
+        <div className="tama-lcd-screen flex-1 flex flex-wrap items-center justify-center content-center gap-3 sm:gap-4 py-8 px-4 rounded-[18px] border-2 border-tama-ink">
           {groupedWords.map((group, idx) => {
             const isSelected = activeWord?.key === group.key;
             const isMulti = group.count > 1;
@@ -120,12 +138,12 @@ export function Hope2027Page({
 
             const sizeClasses =
               group.count >= 3
-                ? 'px-7 py-4 text-[26px] sm:text-[32px]'
+                ? 'px-7 py-4 text-[24px] sm:text-[28px]'
                 : group.count === 2
-                ? 'px-6 py-3.5 text-[22px] sm:text-[26px]'
+                ? 'px-6 py-3.5 text-[20px] sm:text-[24px]'
                 : idx % 3 === 0
-                ? 'px-5 py-3 text-[18px] sm:text-[20px]'
-                : 'px-4 py-2.5 text-[15px] sm:text-[17px]';
+                ? 'px-5 py-3 text-[16px] sm:text-[18px]'
+                : 'px-4 py-2.5 text-[14px] sm:text-[16px]';
 
             return (
               <button
@@ -134,15 +152,15 @@ export function Hope2027Page({
                 onMouseEnter={() => setSelectedWordKey(group.key)}
                 onFocus={() => setSelectedWordKey(group.key)}
                 onClick={() => setSelectedWordKey(group.key)}
-                className={`rounded-full font-headline font-normal border transition-all duration-120 ease-out whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary ${sizeClasses} ${
+                className={`rounded-full font-headline font-normal border-2 border-tama-ink transition-all duration-120 ease-out whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tama-berry ${sizeClasses} ${
                   isSelected || isPrimaryAccent
-                    ? 'bg-light-primary text-light-on-primary border-light-primary shadow-sm scale-[1.03]'
-                    : 'bg-light-surface-container-lowest text-light-on-surface border-light-outline hover:border-light-primary hover:scale-[1.03]'
+                    ? 'bg-tama-berry text-white shadow-[3px_3px_0px_#2A2F45] scale-[1.03]'
+                    : 'bg-white text-tama-ink shadow-[2px_2px_0px_#2A2F45] hover:bg-tama-sunny-soft hover:scale-[1.03]'
                 }`}
               >
                 <span>{group.label}</span>
                 {group.count > 1 && (
-                  <span className="ml-2 font-mono text-[12px] font-medium opacity-85 tabular-nums">
+                  <span className="ml-2 font-mono text-[12px] font-semibold opacity-90 tabular-nums">
                     ×{group.count}
                   </span>
                 )}
@@ -156,17 +174,17 @@ export function Hope2027Page({
       {activeWord && (
         <div
           aria-live="polite"
-          className="rounded-[12px] bg-fp-blue-40 border border-fp-blue-100 p-4 flex flex-wrap items-center justify-between gap-2"
+          className="rounded-[16px] bg-tama-sunny-soft/70 border-2 border-tama-ink p-4 flex flex-wrap items-center justify-between gap-2 shadow-[2px_2px_0px_#2A2F45]"
         >
           <div className="flex items-center gap-2.5">
-            <span className="font-headline text-[17px] font-normal text-light-on-surface">
+            <span className="font-headline text-[16px] font-normal text-tama-ink">
               “{activeWord.label}”
             </span>
-            <span className="font-body text-[13px] text-light-on-surface-variant">
+            <span className="font-body text-[13px] text-tama-ink-muted">
               Shared by {activeWord.authors.join(', ')}
             </span>
           </div>
-          <span className="font-mono text-[12px] text-light-tertiary font-medium tabular-nums">
+          <span className="font-mono text-[12px] text-tama-mint font-semibold tabular-nums">
             {activeWord.count} {activeWord.count === 1 ? 'person' : 'people'}
           </span>
         </div>
@@ -179,7 +197,7 @@ export function Hope2027Page({
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="hope-name"
-          className="font-body text-[12px] font-semibold text-light-on-surface"
+          className="font-body text-[12px] font-bold text-tama-ink"
         >
           Name
         </label>
@@ -192,14 +210,14 @@ export function Hope2027Page({
             if (error) setError('');
           }}
           placeholder="Your name"
-          className="w-full min-h-[42px] rounded-[8px] bg-light-surface-container-low border border-light-outline px-3.5 py-2 font-body text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-bright focus:border-light-primary focus:outline-none transition-colors"
+          className="w-full min-h-[44px] rounded-[12px] bg-tama-lcd/45 border-2 border-tama-ink px-3.5 py-2 font-body text-[14px] text-tama-ink placeholder:text-tama-ink-muted focus:bg-white focus:border-tama-berry focus:outline-none transition-colors"
         />
       </div>
 
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="hope-word"
-          className="font-body text-[12px] font-semibold text-light-on-surface"
+          className="font-body text-[12px] font-bold text-tama-ink"
         >
           What's your word of 2027?
         </label>
@@ -213,18 +231,18 @@ export function Hope2027Page({
             if (error) setError('');
           }}
           placeholder="One word (e.g. Clarity, Courage, Peace)"
-          className="w-full min-h-[42px] rounded-[8px] bg-light-surface-container-low border border-light-outline px-3.5 py-2 font-body text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-bright focus:border-light-primary focus:outline-none transition-colors"
+          className="w-full min-h-[44px] rounded-[12px] bg-tama-lcd/45 border-2 border-tama-ink px-3.5 py-2 font-body text-[14px] text-tama-ink placeholder:text-tama-ink-muted focus:bg-white focus:border-tama-berry focus:outline-none transition-colors"
         />
       </div>
 
       {error && (
-        <p className="font-body text-[12px] font-medium text-light-error">
+        <p className="font-body text-[12px] font-semibold text-light-error">
           {error}
         </p>
       )}
 
       {justShared && (
-        <div className="inline-flex items-center gap-1.5 font-body text-[12px] font-semibold text-success">
+        <div className="inline-flex items-center gap-1.5 font-body text-[12px] font-bold text-tama-mint">
           <Check className="w-3.5 h-3.5" aria-hidden="true" />
           Added to the 2027 Word Bubble
         </div>
@@ -233,7 +251,7 @@ export function Hope2027Page({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full min-h-[44px] rounded-[8px] bg-light-primary text-light-on-primary px-6 py-2.5 font-body text-[14px] font-semibold transition-colors duration-120 ease-out hover:bg-light-primary-container active:bg-fp-blue-700 active:scale-[0.98] disabled:opacity-60 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+        className="w-full min-h-[46px] rounded-[12px] bg-tama-berry text-white border-2 border-tama-ink px-6 py-2.5 font-headline text-[13px] shadow-[0_3px_0_#2A2F45] transition-all duration-120 ease-out hover:bg-tama-berry-hover active:translate-y-[2px] active:shadow-[0_1px_0_#2A2F45] disabled:opacity-60 whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tama-berry"
       >
         {isSubmitting ? 'Sharing...' : 'Share'}
       </button>

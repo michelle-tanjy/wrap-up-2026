@@ -32,17 +32,17 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState<AppPage>('home');
 
   return (
-    <div className="min-h-screen bg-light-surface text-light-on-surface flex flex-col">
+    <div className="min-h-screen text-tama-ink flex flex-col">
       {/* Top App Header */}
-      <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <header className="sticky top-0 z-30 bg-tama-shell-card border-b-2 border-tama-ink">
         <div className="w-full max-w-6xl mx-auto px-4 lg:px-8 py-3.5 flex items-center justify-between gap-8">
           {/* Zone 1: Brand Wordmark */}
           <button
             type="button"
             onClick={() => setCurrentPage('home')}
-            className="inline-flex items-center whitespace-nowrap shrink-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-sm"
+            className="inline-flex items-center whitespace-nowrap shrink-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tama-berry rounded-sm"
           >
-            <span className="font-headline text-[19px] leading-[24px] font-normal text-light-on-surface">
+            <span className="font-headline text-[18px] leading-[24px] tracking-tight font-normal text-tama-ink hover:text-tama-berry transition-colors">
               AI CoE 2026
             </span>
           </button>
@@ -57,10 +57,10 @@ export default function App() {
                   type="button"
                   aria-current={isActive ? 'page' : undefined}
                   onClick={() => setCurrentPage(item.id)}
-                  className={`font-body text-[14px] leading-[20px] py-1 border-b-2 transition-colors duration-120 ease-out whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary ${
+                  className={`font-body text-[14px] leading-[20px] py-1 border-b-[3px] transition-colors duration-120 ease-out whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tama-berry ${
                     isActive
-                      ? 'border-light-primary text-light-primary font-semibold'
-                      : 'border-transparent text-light-on-surface-variant hover:text-light-on-surface font-medium'
+                      ? 'border-tama-berry text-tama-berry font-bold'
+                      : 'border-transparent text-tama-ink-muted hover:text-tama-ink font-semibold'
                   }`}
                 >
                   {item.label}
@@ -113,7 +113,7 @@ export default function App() {
       {/* Mobile Bottom Navigation */}
       <nav
         aria-label="Mobile primary navigation"
-        className="lg:hidden fixed bottom-0 left-0 right-0 bg-light-surface-container-lowest border-t border-light-outline-variant px-2 py-2 z-30"
+        className="lg:hidden fixed bottom-0 left-0 right-0 bg-tama-shell-card border-t-2 border-tama-ink px-2 py-2 z-30"
       >
         <ul className="max-w-[430px] mx-auto grid grid-cols-4 items-center">
           {NAV_ITEMS.map((item) => {
@@ -127,16 +127,16 @@ export default function App() {
                   onClick={() => setCurrentPage(item.id)}
                   className={`w-full min-h-[44px] flex flex-col items-center justify-center gap-1 py-1 transition-colors duration-120 ease-out ${
                     isActive
-                      ? 'text-light-primary font-semibold'
-                      : 'text-light-on-surface-variant hover:text-light-on-surface font-medium'
+                      ? 'text-tama-berry font-bold'
+                      : 'text-tama-ink-muted hover:text-tama-ink font-semibold'
                   }`}
                 >
                   <Icon
                     className="w-[18px] h-[18px]"
-                    strokeWidth={isActive ? 2.25 : 1.75}
+                    strokeWidth={isActive ? 2.4 : 1.9}
                     aria-hidden="true"
                   />
-                  <span className="font-body text-[12px] leading-[16px]">
+                  <span className="font-body text-[11px] leading-[15px]">
                     {item.label}
                   </span>
                 </button>
