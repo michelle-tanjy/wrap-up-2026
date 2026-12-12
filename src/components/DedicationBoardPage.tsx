@@ -126,7 +126,7 @@ export function DedicationBoardPage({
             The Squad
           </h2>
           <p className="font-body text-[13px] text-tama-ink-muted">
-            Tap any teammate to flip open and view their dedications.
+            Tap any teammate to open and view their dedications.
           </p>
         </div>
         <span className="font-mono text-[12px] font-semibold text-tama-mint tabular-nums whitespace-nowrap shrink-0">
@@ -290,7 +290,7 @@ export function DedicationBoardPage({
       <PageWithSideSheet
         sectionKicker="02 · Dedication Board"
         pageHeader="Thank your mates!"
-        pageDescription="2026 was a year of change, and our team grew along with it. Share your gratitude or give words of encouragement to your team to close the year."
+        pageDescription="We grew so much in 2026. Share your gratitude or give words of encouragement to your team to close the year."
         featuredContent={featuredContent}
         sideSheetForm={sideSheetForm}
         onBack={onBack}

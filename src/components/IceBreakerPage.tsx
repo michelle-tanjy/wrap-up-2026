@@ -119,7 +119,7 @@ export function IceBreakerPage({
             <rect x="4" y="8" width="3" height="1" fill="currentColor" />
           </svg>
           <p className="font-body text-[14px] font-semibold text-tama-ink max-w-sm">
-            Be the first to share your 2026 emoji reflection from the side sheet.
+            Be the first to share your 2026 emoji!
           </p>
         </div>
       ) : (
@@ -293,7 +293,7 @@ export function IceBreakerPage({
     <PageWithSideSheet
       sectionKicker="01 · Ice Breaker"
       pageHeader="Emoji Reflections"
-      pageDescription="Share your 2026 in emojis. Choose 1 from your top 3 most used emojis in Google chat to sum up your 2026 in the team. Whether positive or negative, share honestly so we can reflect and build better together!"
+      pageDescription="Choose 1 from your top 3 most used emojis in Google chat to sum up your 2026 in the team. Whether positive or negative, share honestly so we can reflect and build better together!"
       featuredContent={featuredContent}
       sideSheetForm={sideSheetForm}
       onBack={onBack}

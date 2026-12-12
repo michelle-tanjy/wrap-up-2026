@@ -51,7 +51,7 @@ export function HomeView({
         >
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-body text-[15px] leading-[20px] font-bold text-tama-ink">
-              Add your name
+              Join the board
             </h2>
             {savedNotice && (
               <span className="font-headline text-[11px] text-tama-mint">
@@ -65,7 +65,7 @@ export function HomeView({
               value={nameDraft}
               onChange={(e) => setNameDraft(e.target.value)}
               placeholder="Enter your name..."
-              aria-label="Add your name"
+              aria-label="Join the board"
               className="flex-1 min-w-0 min-h-[44px] rounded-[12px] bg-tama-lcd/45 border-2 border-tama-ink px-3.5 py-2 font-body text-[14px] text-tama-ink placeholder:text-tama-ink-muted focus:bg-white focus:border-tama-berry focus:outline-none transition-colors"
             />
             <button

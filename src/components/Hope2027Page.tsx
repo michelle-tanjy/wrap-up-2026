@@ -126,7 +126,7 @@ export function Hope2027Page({
             <rect x="4" y="4" width="3" height="3" fill="currentColor" />
           </svg>
           <p className="font-body text-[14px] font-semibold text-tama-ink max-w-sm">
-            Share your one word for 2027 in the side sheet to start the bubble.
+            Share your word for 2027 to start the bubble.
           </p>
         </div>
       ) : (
@@ -261,7 +261,7 @@ export function Hope2027Page({
   return (
     <PageWithSideSheet
       sectionKicker="03 · Hope for 2027"
-      pageHeader="2027 Word of the Year"
+      pageHeader="What's your word?"
       pageDescription="The new year is coming in fast. What's ONE word you give yourself to hold onto for 2027?"
       featuredContent={featuredContent}
       sideSheetForm={sideSheetForm}
