@@ -40,7 +40,7 @@ export function HomeView({
               : 'Year-End Team Gathering'}
           </h1>
           <p className="mt-0.5 font-body text-[15px] leading-[23px] text-tama-ink-muted text-pretty">
-            Pause together before the year closes. Pick a room below to reflect honestly on 2026, thank a teammate, and choose your word for 2027.
+            Pause together before the year closes. Reflect honestly on 2026, thank a teammate, and choose your word for 2027.
           </p>
         </section>
 
@@ -111,7 +111,7 @@ export function HomeView({
                   Emoji Reflections
                 </h3>
                 <p className="font-body text-[14px] leading-[20px] text-tama-ink-muted text-pretty">
-                  Sum up your 2026 in the team with an emoji from your Google Chat top three and the moment behind it.
+                  Sum up your 2026 with a most used emoji from your Google Chat.
                 </p>
               </div>
             </div>
@@ -160,7 +160,7 @@ export function HomeView({
                   Thank your mates!
                 </h3>
                 <p className="font-body text-[14px] leading-[20px] text-tama-ink-muted text-pretty">
-                  Tap a teammate’s card to flip open their cork board and read or pin notes of gratitude.
+                  Write a note of gratitude or encouragement for your colleagues.
                 </p>
               </div>
             </div>
