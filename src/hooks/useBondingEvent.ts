@@ -82,7 +82,7 @@ export function useBondingEvent() {
     void fetchEventState();
     const interval = setInterval(() => {
       void fetchEventState();
-    }, 5000);
+    }, 5 * 60 * 1000);
     return () => clearInterval(interval);
   }, [fetchEventState]);
 
