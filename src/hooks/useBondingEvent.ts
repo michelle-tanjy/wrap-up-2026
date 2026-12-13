@@ -12,6 +12,14 @@ const LOCAL_CACHE_KEY = 'yearend_event_cache_v3';
 
 const PAPER_TONES: DedicationNote['paperTone'][] = ['ivory', 'butter', 'sage', 'blush'];
 
+function persistLocalCache(state: BondingEventState) {
+  try {
+    localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(state));
+  } catch {
+    // ignore storage quota / privacy mode errors
+  }
+}
+
 export function useBondingEvent() {
   const [state, setState] = useState<BondingEventState>(() => {
     try {
@@ -33,6 +41,17 @@ export function useBondingEvent() {
     }
   });
 
+  const updateAndCacheState = useCallback(
+    (updater: (prev: BondingEventState) => BondingEventState) => {
+      setState((prev) => {
+        const next = updater(prev);
+        persistLocalCache(next);
+        return next;
+      });
+    },
+    []
+  );
+
   const setAttendeeName = useCallback((name: string) => {
     const trimmed = name.trim();
     setAttendeeNameState(trimmed);
@@ -49,15 +68,11 @@ export function useBondingEvent() {
 
   const fetchEventState = useCallback(async () => {
     try {
-      const res = await fetch('/api/event');
+      const res = await fetch('/api/event', { cache: 'no-store' });
       if (!res.ok) return;
       const data = (await res.json()) as BondingEventState;
       setState(data);
-      try {
-        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(data));
-      } catch {
-        // ignore
-      }
+      persistLocalCache(data);
     } catch {
       // Fallback gracefully to cached/seeded state
     }
@@ -90,7 +105,7 @@ export function useBondingEvent() {
         });
         if (res.ok) {
           const created = (await res.json()) as EmojiReflectionItem;
-          setState((prev) => ({
+          updateAndCacheState((prev) => ({
             ...prev,
             iceBreakers: [...prev.iceBreakers, created],
           }));
@@ -107,13 +122,13 @@ export function useBondingEvent() {
         moment,
         createdAt: new Date().toISOString(),
       };
-      setState((prev) => ({
+      updateAndCacheState((prev) => ({
         ...prev,
         iceBreakers: [...prev.iceBreakers, fallback],
       }));
       return fallback;
     },
-    [setAttendeeName]
+    [setAttendeeName, updateAndCacheState]
   );
 
   const submitDedication = useCallback(
@@ -131,7 +146,7 @@ export function useBondingEvent() {
         });
         if (res.ok) {
           const created = (await res.json()) as DedicationNote;
-          setState((prev) => ({
+          updateAndCacheState((prev) => ({
             ...prev,
             dedications: [created, ...prev.dedications],
           }));
@@ -150,13 +165,13 @@ export function useBondingEvent() {
         tiltDeg: Number(((Math.random() - 0.5) * 4).toFixed(1)),
         createdAt: new Date().toISOString(),
       };
-      setState((prev) => ({
+      updateAndCacheState((prev) => ({
         ...prev,
         dedications: [fallback, ...prev.dedications],
       }));
       return fallback;
     },
-    [attendeeName, state.dedications.length]
+    [attendeeName, state.dedications.length, updateAndCacheState]
   );
 
   const submitHopeWord = useCallback(
@@ -177,7 +192,7 @@ export function useBondingEvent() {
         });
         if (res.ok) {
           const created = (await res.json()) as HopeWordItem;
-          setState((prev) => ({
+          updateAndCacheState((prev) => ({
             ...prev,
             hopeWords: [...prev.hopeWords, created],
           }));
@@ -193,13 +208,13 @@ export function useBondingEvent() {
         word,
         createdAt: new Date().toISOString(),
       };
-      setState((prev) => ({
+      updateAndCacheState((prev) => ({
         ...prev,
         hopeWords: [...prev.hopeWords, fallback],
       }));
       return fallback;
     },
-    [setAttendeeName]
+    [setAttendeeName, updateAndCacheState]
   );
 
   return {
