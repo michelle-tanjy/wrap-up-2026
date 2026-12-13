@@ -1,26 +1,19 @@
-import type {
-  BondingEventState,
-  DedicationNote,
-  EmojiReflectionItem,
-  HopeWordItem,
-} from '../src/types/bonding';
-
 const KEYS = {
   iceBreakers: 'aicoe2026:icebreakers',
   dedications: 'aicoe2026:dedications',
   hopeWords: 'aicoe2026:hopeWords',
-} as const;
+};
 
-const PAPER_TONES: DedicationNote['paperTone'][] = ['ivory', 'butter', 'sage', 'blush'];
+const PAPER_TONES = ['ivory', 'butter', 'sage', 'blush'];
 
-export function getRedisConfig(): { url: string; token: string } | null {
+export function getRedisConfig() {
   const url = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || '').trim();
   const token = (process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '').trim();
   if (!url || !token) return null;
   return { url: url.replace(/\/+$/, ''), token };
 }
 
-async function runPipeline(commands: (string | number)[][]): Promise<unknown[]> {
+async function runPipeline(commands) {
   const config = getRedisConfig();
   if (!config) {
     throw new Error('Upstash Redis environment variables are not configured.');
@@ -33,7 +26,6 @@ async function runPipeline(commands: (string | number)[][]): Promise<unknown[]> 
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(commands),
-    cache: 'no-store',
   });
 
   if (!res.ok) {
@@ -41,22 +33,22 @@ async function runPipeline(commands: (string | number)[][]): Promise<unknown[]> 
     throw new Error(`Upstash Redis request failed (${res.status}): ${text}`);
   }
 
-  const data = (await res.json()) as Array<{ result?: unknown; error?: string }>;
+  const data = await res.json();
   return data.map((entry) => {
-    if (entry.error) {
+    if (entry && entry.error) {
       throw new Error(`Upstash Redis command error: ${entry.error}`);
     }
-    return entry.result;
+    return entry ? entry.result : null;
   });
 }
 
-function parseList<T>(rawList: unknown): T[] {
+function parseList(rawList) {
   if (!Array.isArray(rawList)) return [];
-  const items: T[] = [];
+  const items = [];
   for (const entry of rawList) {
     if (typeof entry !== 'string') continue;
     try {
-      items.push(JSON.parse(entry) as T);
+      items.push(JSON.parse(entry));
     } catch {
       // Skip malformed entry
     }
@@ -64,7 +56,7 @@ function parseList<T>(rawList: unknown): T[] {
   return items;
 }
 
-export async function readEventState(): Promise<BondingEventState> {
+export async function readEventState() {
   const [iceRaw, dedRaw, hopeRaw] = await runPipeline([
     ['LRANGE', KEYS.iceBreakers, '0', '-1'],
     ['LRANGE', KEYS.dedications, '0', '-1'],
@@ -72,22 +64,18 @@ export async function readEventState(): Promise<BondingEventState> {
   ]);
 
   return {
-    iceBreakers: parseList<EmojiReflectionItem>(iceRaw),
-    dedications: parseList<DedicationNote>(dedRaw),
-    hopeWords: parseList<HopeWordItem>(hopeRaw),
+    iceBreakers: parseList(iceRaw),
+    dedications: parseList(dedRaw),
+    hopeWords: parseList(hopeRaw),
   };
 }
 
-export async function appendIceBreaker(input: {
-  name: string;
-  emoji: string;
-  moment: string;
-}): Promise<EmojiReflectionItem> {
-  const item: EmojiReflectionItem = {
+export async function appendIceBreaker({ name, emoji, moment }) {
+  const item = {
     id: `ice-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-    name: input.name,
-    emoji: input.emoji,
-    moment: input.moment,
+    name,
+    emoji,
+    moment,
     createdAt: new Date().toISOString(),
   };
 
@@ -95,19 +83,15 @@ export async function appendIceBreaker(input: {
   return item;
 }
 
-export async function prependDedication(input: {
-  memberId: string;
-  authorName: string;
-  message: string;
-}): Promise<DedicationNote> {
+export async function prependDedication({ memberId, authorName, message }) {
   const [countRaw] = await runPipeline([['LLEN', KEYS.dedications]]);
   const currentCount = typeof countRaw === 'number' ? countRaw : 0;
 
-  const note: DedicationNote = {
+  const note = {
     id: `ded-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-    memberId: input.memberId,
-    authorName: input.authorName,
-    message: input.message,
+    memberId,
+    authorName,
+    message,
     paperTone: PAPER_TONES[currentCount % PAPER_TONES.length],
     tiltDeg: Number(((Math.random() - 0.5) * 4).toFixed(1)),
     createdAt: new Date().toISOString(),
@@ -117,14 +101,11 @@ export async function prependDedication(input: {
   return note;
 }
 
-export async function appendHopeWord(input: {
-  name: string;
-  word: string;
-}): Promise<HopeWordItem> {
-  const item: HopeWordItem = {
+export async function appendHopeWord({ name, word }) {
+  const item = {
     id: `hope-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-    name: input.name,
-    word: input.word,
+    name,
+    word,
     createdAt: new Date().toISOString(),
   };
 
@@ -132,12 +113,29 @@ export async function appendHopeWord(input: {
   return item;
 }
 
-export function jsonResponse(body: unknown, status = 200): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: {
-      'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'no-store, no-cache, must-revalidate',
-    },
-  });
+export async function parseJsonBody(req) {
+  if (req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body)) {
+    return req.body;
+  }
+
+  if (typeof req.body === 'string') {
+    return JSON.parse(req.body || '{}');
+  }
+
+  if (Buffer.isBuffer(req.body)) {
+    return JSON.parse(req.body.toString('utf8') || '{}');
+  }
+
+  const chunks = [];
+  for await (const chunk of req) {
+    chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
+  }
+  const raw = Buffer.concat(chunks).toString('utf8').trim();
+  return raw ? JSON.parse(raw) : {};
+}
+
+export function sendJson(res, status, body) {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+  return res.status(status).json(body);
 }
